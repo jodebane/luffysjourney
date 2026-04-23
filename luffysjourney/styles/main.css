@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@400;600;700;900&display=swap');
+
+:root {
+  --sea: #0a2a4a;
+  --sea-mid: #0e3d6b;
+  --sea-light: #1565a0;
+  --gold: #f5c842;
+  --red: #e63946;
+  --white: #f1f5f9;
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--sea);
+  color: var(--white);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(21, 101, 160, 0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(14, 61, 107, 0.5) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ── */
+
+header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+}
+
+header h1 {
+  font-family: 'Pirata One', cursive;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(245, 200, 66, 0.4), 2px 2px 0 rgba(0, 0, 0, 0.5);
+  letter-spacing: 2px;
+}
+
+header p {
+  margin-top: 0.4rem;
+  color: rgba(241, 245, 249, 0.65);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ── Timeline ── */
+
+#timeline-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow-x: auto;
+  padding: 2rem 0 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+#timeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  min-width: max-content;
+  padding: 0 3rem;
+  position: relative;
+}
+
+#timeline::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  left: 3rem;
+  right: 3rem;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold) 0%, #c99a28 50%, var(--gold) 100%);
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(245, 200, 66, 0.35);
+}
+
+/* ── Island nodes ── */
+
+.island-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 110px;
+  cursor: pointer;
+  position: relative;
+}
+
+.island-node + .island-node {
+  margin-left: 10px;
+}
+
+.island-node:not(:last-child)::after {
+  content: '▶';
+  position: absolute;
+  top: 27px;
+  right: -18px;
+  font-size: 0.75rem;
+  color: var(--gold);
+  opacity: 0.6;
+  z-index: 2;
+}
+
+.node-dot {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  background: var(--sea-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  box-shadow: 0 0 0 0 rgba(245, 200, 66, 0);
+  position: relative;
+  z-index: 1;
+}
+
+.island-node:hover .node-dot,
+.island-node.active .node-dot {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 6px rgba(245, 200, 66, 0.25), 0 0 20px rgba(245, 200, 66, 0.4);
+  border-color: #ffe066;
+}
+
+/* ── Arc badges ── */
+
+.arc-badge {
+  font-size: 0.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 6px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.node-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 4px;
+  color: rgba(241, 245, 249, 0.85);
+  line-height: 1.2;
+  max-width: 90px;
+}
+
+.arc-East       { background: #1e40af; color: #bfdbfe; }
+.arc-Alabasta   { background: #065f46; color: #a7f3d0; }
+.arc-Skypiea    { background: #78350f; color: #fde68a; }
+.arc-Water7     { background: #4c1d95; color: #ddd6fe; }
+.arc-Thriller   { background: #1f2937; color: #d1d5db; }
+.arc-Marineford { background: #7f1d1d; color: #fecaca; }
+
+/* ── Detail panel ── */
+
+#detail-panel {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 1.5rem auto 3rem;
+  padding: 0 1.5rem;
+}
+
+.detail-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(8px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  animation: fadeSlideIn 0.35s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.detail-icon {
+  font-size: 4rem;
+  line-height: 1;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 0.2rem;
+}
+
+.detail-meta h2 {
+  font-family: 'Pirata One', cursive;
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 0.2rem;
+}
+
+.detail-meta .saga-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+}
+
+.detail-meta p {
+  font-size: 0.92rem;
+  color: rgba(241, 245, 249, 0.8);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.stat-chip span:first-child {
+  opacity: 0.7;
+  font-weight: 600;
+}
+
+.placeholder {
+  text-align: center;
+  padding: 2.5rem;
+  color: rgba(241, 245, 249, 0.4);
+  font-size: 0.95rem;
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+/* ── Legend ── */
+
+#legend {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem 2rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 600px) {
+  .detail-card { grid-template-columns: 1fr; }
+  .detail-icon { font-size: 2.5rem; }
+}
